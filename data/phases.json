@@ -1,0 +1,26 @@
+[
+  {
+    "name":"Reconnaissance",
+    "completed":false
+  },
+  {
+    "name":"Initial Access",
+    "completed":false
+  },
+  {
+    "name":"Execution",
+    "completed":false
+  },
+  {
+    "name":"Privilege Escalation",
+    "completed":false
+  },
+  {
+    "name":"Credential Access",
+    "completed":false
+  },
+  {
+    "name":"Persistence",
+    "completed":false
+  }
+]
