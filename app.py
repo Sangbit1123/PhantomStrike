@@ -1,12 +1,22 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import json
+import os 
 
 class Finding(BaseModel):
     id: int
     title: str
     description: str
     severity: str
+
+class Victim(BaseModel):
+    hostname: str
+    ip: str
+    os: str
+
+class PhaseUpdate(BaseModel):
+    name: str
+    completed: bool
 
 app= FastAPI()
 @app.get("/")
@@ -35,7 +45,7 @@ def get_victim():
     return data
 
 @app.post("/victim/add")
-def add_victim(victim: dict):
+def add_victim(victim: Victim):
     with open("data/victim.json", "r") as f:
         data = json.load(f)
     data.append(victim)
@@ -48,3 +58,34 @@ def get_phases():
     with open("data/victim.json", "r") as f:
         data = json.load(f)
     return data
+@app.post("/phases/add")
+def update_phase(phase: PhaseUpdate):
+
+    with open("data/phases.json", "r") as f:
+        phases = json.load(f)
+
+    for p in phases:
+        if p["name"] == phase.name:
+            p["completed"] = phase.completed
+
+    with open("data/phases.json", "w") as f:
+        json.dump(phases, f, indent=4)
+
+    return {
+        "status": "success"
+    }
+
+@app.get("/screenshots")
+def get_screenshots():
+
+    files = os.listdir("screenshots")
+
+    return {
+        "count": len(files),
+        "screenshots": files
+    }
+@app.get("/mitre")
+def get_mitre():
+
+    with open("data/mitre.json","r") as f:
+        return json.load(f)

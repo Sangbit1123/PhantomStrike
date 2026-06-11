@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T1595",
+    "technique": "Active Scanning",
+    "phase": "Reconnaissance"
+  },
+  {
+    "id": "T1566",
+    "technique": "Phishing",
+    "phase": "Initial Access"
+  },
+  {
+    "id": "T1189",
+    "technique": "Drive-by Compromise",
+    "phase": "Initial Access"
+  },
+  {
+    "id": "T1056.003",
+    "technique": "Web Portal Capture",
+    "phase": "Credential Access"
+  },
+  {
+    "id": "T1204.002",
+    "technique": "Malicious File - User Execution",
+    "phase": "Execution"
+  },
+  {
+    "id": "T1562.001",
+    "technique": "Impair Defenses",
+    "phase": "Defense Evasion"
+  },
+  {
+    "id": "T1573",
+    "technique": "Encrypted Channel",
+    "phase": "Command and Control"
+  },
+  {
+    "id": "T1055",
+    "technique": "Process Injection",
+    "phase": "Defense Evasion"
+  },
+  {
+    "id": "T1068",
+    "technique": "Exploitation for Privilege Escalation",
+    "phase": "Privilege Escalation"
+  },
+  {
+    "id": "T1003.002",
+    "technique": "OS Credential Dumping: SAM",
+    "phase": "Credential Access"
+  },
+  {
+    "id": "T1547.001",
+    "technique": "Registry Run Keys",
+    "phase": "Persistence"
+  },
+  {
+    "id": "T1070.001",
+    "technique": "Clear Windows Event Logs",
+    "phase": "Defense Evasion"
+  }
+]
